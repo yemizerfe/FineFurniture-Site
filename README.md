@@ -25,13 +25,13 @@ workshop. This repository is its website: a fast, SEO-complete catalogue of the 
 plus the practical details a customer needs — what is available, where the showrooms are, and how to
 talk to the shop.
 
-It is deliberately **not an online shop**. There is no cart, checkout, payment, inventory or admin
-panel, and prices are never published. Customers create an account only to save and compare pieces
+It is deliberately **not an online shop**. There is no cart, checkout or payment; prices are shown
+in birr for the priced pieces, and customers create an account only to save and compare pieces
 from the collection.
 
 ## Features
 
-- **107-piece catalogue** across sofas, chairs, dining sets, beds, tables, storage and office furniture,
+- **9 priced pieces** from the shop's price list, across sofas, chairs and dining sets,
   with category, material and search filtering.
 - **Product pages** with responsive photography, dimensions, materials and finish options.
 - **Accounts** with PBKDF2-hashed passwords and signed, HttpOnly session cookies.

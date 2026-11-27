@@ -602,6 +602,11 @@
     );
   }
 
+  function formatPrice(p) {
+    const v = Number(p && p.price);
+    return v ? v.toLocaleString('en-US') + ' birr' : '';
+  }
+
   function productCard(p) {
     const mats = (p.materials || [])
       .slice(0, 2)
@@ -615,7 +620,7 @@
       '<div class="card-body"><span class="card-cat">' + esc(FF.categoryName(p.category, FF.getLang())) + '</span>' +
       '<a href="/product/' + p.slug + '"><h3 class="card-name">' + esc(L(p.name)) + '</h3></a>' +
       '<p class="card-tagline">' + esc(L(p.tagline)) + '</p>' +
-      '<div class="card-foot"><span class="card-mats">' + esc(mats) + '</span></div>' +
+      '<div class="card-foot"><span class="price">' + esc(formatPrice(p)) + '</span><span class="card-mats">' + esc(mats) + '</span></div>' +
       '</div></article>'
     );
   }

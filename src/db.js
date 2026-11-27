@@ -246,6 +246,7 @@ export function toClient(row) {
     reviews: parseJson(row.reviews, []),
     features: parseJson(row.features, []),
     stock: row.stock_qty > 0,
+    price: row.price,
     stockStatus: row.stock_status,
     stockQty: row.stock_qty,
     leadTimeDays: row.lead_time_days,
@@ -329,7 +330,7 @@ let gallerySeededInIsolate = false;
  * changes, and the previous showcase rows are cleared in the same pass so no
  * price ever survives on the storefront.
  */
-const GALLERY_VERSION = 'gallery_v19';
+const GALLERY_VERSION = 'gallery_v20';
 
 async function seedGallery(db) {
   if (gallerySeededInIsolate) return;

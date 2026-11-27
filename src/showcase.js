@@ -1,15 +1,35 @@
 /**
- * The gallery: one entry per unique photograph the owner supplied.
+ * The gallery: the priced pieces from the owner's price list.
  *
- * There are no prices here and none on the site. The catalogue is replaced
- * wholesale when GALLERY_VERSION changes in src/db.js, so a new upload set can
- * be published without touching the database by hand.
- *
- * Photographs are the shop's own files in incoming/. Product copy describes
- * only what the photograph shows and general furniture construction; the
- * sourced trade notes live on each product page.
+ * Only pieces with an explicit price in the supplied price list remain here;
+ * everything else is dropped so no unpriced item reaches the storefront.
+ * The catalogue is replaced wholesale when GALLERY_VERSION changes in src/db.js.
  */
 import { UPLOADS } from './upload-pieces.js';
+
+const PRICES = {
+  'Grey Corner Sofa': 120000,
+  'Cream Showroom Sofa Set': 140000,
+  'Cream Curved Conversation Set': 180000,
+  'Cream Curved Sectional': 200000,
+  'Cream Sofa with Coffee Table': 160000,
+  'Beige Showroom Sofa Set': 150000,
+  'Cream Curved Sofa Set': 190000,
+  'Beige Sofa with Coffee Tables': 150000,
+  'Light Blue Accent Armchair': 15000,
+};
+
+const SKUS = {
+  'Grey Corner Sofa': 'FF-211',
+  'Cream Showroom Sofa Set': 'FF-257',
+  'Cream Curved Conversation Set': 'FF-270',
+  'Cream Curved Sectional': 'FF-289',
+  'Cream Sofa with Coffee Table': 'FF-291',
+  'Beige Showroom Sofa Set': 'FF-294',
+  'Cream Curved Sofa Set': 'FF-298',
+  'Beige Sofa with Coffee Tables': 'FF-304',
+  'Light Blue Accent Armchair': 'FF-202',
+};
 
 const MATERIAL_LABEL = {
   leather: 'leather',
@@ -170,6 +190,7 @@ function amharicDescription(piece, materialAm, category) {
 const usedSlugs = new Set();
 
 export const SHOWCASE = UPLOADS.map((piece, index) => {
+  if (!Object.prototype.hasOwnProperty.call(PRICES, piece.name)) return null;
   const materials = piece.materials;
   const material = MATERIAL_LABEL[materials[0]] || 'wood';
   const materialAm = MATERIAL_AM[materials[0]] || 'እንጨት';
@@ -180,7 +201,7 @@ export const SHOWCASE = UPLOADS.map((piece, index) => {
   const category = piece.room === 'office' ? 'office' : piece.category;
   return {
     slug,
-    sku: 'FF-' + String(201 + index),
+    sku: SKUS[piece.name] || ('FF-' + String(201 + index)),
     name_en: piece.name,
     name_am: `የ${materialAm} ${CATEGORY_AM[category]}`,
     tagline_en: `${material.charAt(0).toUpperCase() + material.slice(1)} · ${piece.features[0]} · ${ROOM_LABEL[piece.room]}`,
@@ -189,7 +210,7 @@ export const SHOWCASE = UPLOADS.map((piece, index) => {
     desc_am: amharicDescription(piece, materialAm, category),
     category,
     room: piece.room,
-    price: 0,
+    price: PRICES[piece.name],
     compare_at: null,
     badge: null,
     stock_status: piece.file.startsWith('photo_2026-11-16') ? 'in_stock' : 'special_order',
@@ -217,4 +238,4 @@ export const SHOWCASE = UPLOADS.map((piece, index) => {
     featured,
     created_at: new Date(Date.UTC(2026, 10, 18) - index * 86400000).toISOString(),
   };
-});
+}).filter(Boolean);

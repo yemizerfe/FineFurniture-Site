@@ -1,5 +1,4 @@
-/* FineFurniture — the gallery grid and a piece's page. No prices anywhere:
- * the visit, the material and the phone number are the call to action. */
+/* FineFurniture — the gallery grid and a piece's page. */
 (function () {
   'use strict';
 
@@ -331,6 +330,7 @@
       '<p class="pd-cat">' + esc(FF.categoryName(p.category, FF.getLang())) + '</p>' +
       '<h1>' + esc(L(p.name)) + '</h1>' +
       (L(p.tagline) ? '<p class="pd-tagline">' + esc(L(p.tagline)) + '</p>' : '') +
+      (Number(p.price) ? '<div class="pdp-price"><span class="price">' + esc(Number(p.price).toLocaleString('en-US') + ' birr') + '</span></div>' : '') +
       '<div class="pd-tools">' + U.heartButton(p, true) + U.compareButton(p) + '</div>' +
       '<div class="pd-status"><span class="pd-stock' + (available ? ' is-in' : '') + '">' +
       (available ? tx('In the showroom now', 'አሁን በሾውሩም አለ') : tx('Available to order', 'በትዕዛዝ ይገኛል')) + '</span>' +

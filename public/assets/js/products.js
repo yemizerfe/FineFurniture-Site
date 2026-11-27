@@ -3,7 +3,7 @@
  * The gallery lives in the shop database, entered as a curated collection and
  * read back through GET /api/catalogue. This file holds only the fixed
  * taxonomies (categories, materials, rooms) and the code that normalises what
- * the API returns. There is no price anywhere in the client.
+ * the API returns. Prices are shown in birr for the priced pieces.
  */
 
 const CATEGORIES = [
@@ -61,7 +61,7 @@ function materialName(id, lang) {
 }
 
 /* --------------------------------------------------------------- live data */
-const CACHE_KEY = 'ff_catalogue_v8';
+const CACHE_KEY = 'ff_catalogue_v9';
 const DEFAULT_COLOR = { id: 'standard', name: { en: 'As shown', am: 'እንደሚታየው' }, hex: '#c9b299' };
 const DEFAULT_SIZE = { id: 'standard', label: { en: 'As shown', am: 'እንደሚታየው' } };
 
@@ -85,9 +85,8 @@ function normaliseProduct(p) {
     imageUrl: p.imageUrl || null,
     social: p.social && typeof p.social === 'object' ? p.social : { tiktok: '', facebook: '', telegram: '' },
   });
-  // A price must never reach the client, even if an old row still carries one.
-  delete clean.price;
-  delete clean.compareAt;
+  // Prices are part of the catalogue now; keep them, along with any compare-at value.
+  clean.price = Number(clean.price) || 0;
   delete clean.compare_at;
   delete clean.badge;
   return clean;
