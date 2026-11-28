@@ -273,6 +273,15 @@ async function productMeta(env, slug) {
   }
 }
 
+/** The shop's own address: SITE_ORIGIN when the custom domain is live, else the
+ * address the request arrived on. Canonicals, the sitemap and robots.txt all
+ * follow it, so finefurniture.et needs no code change — only the env var. */
+function siteOrigin(env, request) {
+  const configured = String((env && env.SITE_ORIGIN) || '').trim();
+  const origin = configured || new URL(request.url).origin;
+  return origin.replace(/\/+$/, '');
+}
+
 function breadcrumb(origin, items) {
   return {
     '@context': 'https://schema.org',
@@ -305,7 +314,7 @@ function localBusiness(origin) {
     '@type': 'FurnitureStore',
     '@id': origin + '/#store',
     name: 'Fine Furniture',
-    alternateName: ['FineFurniture', 'Fine Furniture Debre Markos', 'ፋይን ፈርኒቸር'],
+    alternateName: ['FineFurniture', 'FineFurniture.et', 'Fine Furniture Debre Markos', 'ፋይን ፈርኒቸር'],
     slogan: 'Fine furniture in Debre Markos',
     url: origin + '/',
     image: origin + '/assets/img/og-cover.jpg',
@@ -344,7 +353,7 @@ function website(origin) {
     '@type': 'WebSite',
     '@id': origin + '/#website',
     name: 'Fine Furniture Debre Markos',
-    alternateName: 'FineFurniture',
+    alternateName: ['FineFurniture', 'FineFurniture.et'],
     url: origin + '/',
     inLanguage: ['en', 'am'],
     publisher: { '@id': origin + '/#store' },
@@ -445,7 +454,7 @@ function noscriptContent(origin, info, product, products) {
 /* ----------------------------------------------------------- document shell */
 
 async function storefront(request, env, info) {
-  const origin = new URL(request.url).origin;
+  const origin = siteOrigin(env, request);
   const shell = await serveAsset(request, env, '/index.html');
   if (shell.status !== 200) return serverError(env, request);
   let html = await shell.text();
@@ -511,6 +520,17 @@ async function storefront(request, env, info) {
   );
   html = html.replace(/<meta\s+(?:property|name)="(?:og:[^"]+|twitter:[^"]+|robots)"[^>]*\/>\s*/g, '');
   html = html.replace(/<link\s+rel="canonical"[^>]*\/>\s*/g, '');
+
+  // Google Search Console proves ownership with a meta tag. Set it as an env
+  // var (GOOGLE_SITE_VERIFICATION) and every page carries it after a deploy.
+  html = html.replace(/<meta\s+name="google-site-verification"[^>]*\/>\s*/g, '');
+  const verification = String((env && env.GOOGLE_SITE_VERIFICATION) || '').trim();
+  if (verification) {
+    html = html.replace(
+      '</head>',
+      '<meta name="google-site-verification" content="' + esc(verification) + '" /></head>'
+    );
+  }
 
   const jsonLd = [localBusiness(origin), website(origin)];
   const crumbs = [{ name: 'Home', path: '/' }];
@@ -645,8 +665,8 @@ async function handle(request, env) {
     return new Response(null, { status: 301, headers: { location: '/' + url.search } });
   }
 
-  if (path === '/robots.txt') return robots(url.origin);
-  if (path === '/sitemap.xml') return sitemap(env, url.origin);
+  if (path === '/robots.txt') return robots(siteOrigin(env, request));
+  if (path === '/sitemap.xml') return sitemap(env, siteOrigin(env, request));
 
   if (path.startsWith('/api/')) {
     try {

@@ -8,7 +8,7 @@
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
 [![Database](https://img.shields.io/badge/Database-D1-003682?style=flat-square&logo=sqlite&logoColor=white)](https://developers.cloudflare.com/d1/)
 [![No runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-none-2f6f4e?style=flat-square)](#tech-stack)
-[![Tests](https://img.shields.io/badge/tests-8%2F8%20passing-2f6f4e?style=flat-square)](#scripts)
+[![Tests](https://img.shields.io/badge/tests-9%2F9%20passing-2f6f4e?style=flat-square)](#scripts)
 
 **[Open the live site →](https://site-17535a427e0a4894b2f0a2a9146961e1.freebuff.page/)**
 
@@ -31,9 +31,9 @@ collection.
 
 ## Features
 
-- **The whole catalogue, priced** — all 107 pieces across sofas, chairs, dining, beds, tables,
-  storage and office, with category, material and search filtering. The nine prices from the
-  shop's list are used exactly; similar pieces share the nearest listed price.
+- **Only the shop's real prices** — the nine pieces whose price the shop has given are live, at
+  exactly those figures in ETB, with category, material and search filtering. Nothing is estimated
+  and no piece borrows another's price; every other piece stays a draft until its own price arrives.
 - **Product pages** with responsive photography, dimensions, materials and finish options.
 - **Accounts** with PBKDF2-hashed passwords and signed, HttpOnly session cookies.
 - **Saved and compared pieces** stored per account in D1 — no public wishlists, no tracking.
@@ -59,7 +59,7 @@ worker.js                 document shell, SEO injection, routing, 404/500, stati
 src/api.js                JSON API (/api/catalogue, /api/auth/*, /api/wishlist, /api/compare, …)
 src/db.js                 schema, gallery seeding, product projection
 src/auth.js               password hashing, sessions, secure cookies
-src/showcase.js           curated catalogue — single source of truth for the 107 pieces
+src/showcase.js           curated catalogue — the shop's priced pieces, plus drafts for the rest
 src/upload-pieces.js      uploaded photograph manifest consumed by the catalogue
 src/products.js           product projection and filtering helpers
 src/validate.js           request validation
@@ -98,7 +98,7 @@ placeholder D1 database that Wrangler creates and seeds on first run — no Clou
 | --- | --- |
 | `npm run dev` | Wrangler dev server on port 8787 |
 | `npm run build` | Minifies CSS/JS, bundles `dist/worker.js`, reports gzip/brotli sizes |
-| `npm test` | Production checks: syntax, metadata, a price on every piece, image variants, bundle sizes |
+| `npm test` | Production checks: syntax, metadata, only priced pieces published, image variants, bundle sizes |
 | `npm run build:images` | Regenerates responsive photos and icons (needs `sharp` and the original photos) |
 | `npm run build:fonts` | Regenerates the self-hosted font sheet |
 
@@ -125,6 +125,25 @@ Optional features stay hidden until these secrets are set in the hosting dashboa
 | --- | --- |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in |
 | `RESEND_API_KEY`, `MAIL_FROM` | Password-reset email |
+| `SITE_ORIGIN` | Canonicals, `sitemap.xml` and `robots.txt` use this address instead of the request host — set it to `https://finefurniture.et` once that domain serves the site |
+| `GOOGLE_SITE_VERIFICATION` | Adds Google's `<meta name="google-site-verification">` tag to every page for Search Console |
+
+## Custom domain and Google
+
+`SITE_ORIGIN` is unset by default, so every URL follows whatever host serves the request: connect
+`finefurniture.et` in the hosting dashboard, then set `SITE_ORIGIN=https://finefurniture.et` and every
+canonical, sitemap entry and `robots.txt` line points at the new domain. Do not set it before the
+domain answers, or the canonical URLs will point at a host that does not resolve.
+
+To get the site into Google:
+
+1. Open [Google Search Console](https://search.google.com/search-console) and add a **URL-prefix**
+   property for `https://finefurniture.et/`.
+2. Verify ownership — either an HTML meta tag (paste the token into `GOOGLE_SITE_VERIFICATION`) or the
+   HTML file Google offers (put it in `public/`), then deploy.
+3. Submit `https://finefurniture.et/sitemap.xml` under **Sitemaps**. The route lists the static pages,
+   the category pages and every published product, and it rebuilds from D1 on each request.
+4. Run **URL Inspection** on `https://finefurniture.et/` and ask Google to index it.
 
 ## Quality notes
 

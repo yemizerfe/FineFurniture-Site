@@ -330,7 +330,7 @@ let gallerySeededInIsolate = false;
  * changes, and the previous showcase rows are cleared in the same pass so no
  * price ever survives on the storefront.
  */
-const GALLERY_VERSION = 'gallery_v21';
+const GALLERY_VERSION = 'gallery_v22';
 
 async function seedGallery(db) {
   if (gallerySeededInIsolate) return;
@@ -373,7 +373,7 @@ async function seedGallery(db) {
       care_am: p.care_am,
       image_url: p.image,
       gallery: JSON.stringify(p.gallery || []),
-      status: 'published',
+      status: p.status || 'published',
       featured: p.featured ? 1 : 0,
       seo_title: '',
       seo_desc: '',

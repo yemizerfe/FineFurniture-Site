@@ -1,6 +1,6 @@
 /**
  * Cheap production checks that need no browser: syntax, metadata plumbing,
- * a price on every piece, image variants and cache-safe asset sizes.
+ * only priced pieces published, image variants and cache-safe asset sizes.
  * Run with `npm test`.
  */
 import fs from 'node:fs';
@@ -46,8 +46,15 @@ const bundlePath = path.join(root, 'public/assets/js/site.min.js');
 const bundle = fs.existsSync(bundlePath) ? fs.readFileSync(bundlePath, 'utf8') : '';
 if (bundle) ok('client bundle exists');
 
-const unpriced = SHOWCASE.filter((piece) => !(Number(piece.price) > 0));
-unpriced.length ? fail('every piece priced', unpriced.length + ' without a price') : ok('every piece priced (' + SHOWCASE.length + ' pieces)');
+const published = SHOWCASE.filter((piece) => piece.status === 'published');
+const unpricedPublished = published.filter((piece) => !(Number(piece.price) > 0));
+const pricedDraft = SHOWCASE.filter((piece) => Number(piece.price) > 0 && piece.status !== 'published');
+unpricedPublished.length
+  ? fail('only priced pieces published', unpricedPublished.length + ' live without a price')
+  : ok('only priced pieces published (' + published.length + ' of ' + SHOWCASE.length + ' pieces)');
+pricedDraft.length
+  ? fail('every priced piece published', pricedDraft.length + ' priced piece(s) still draft')
+  : ok('every priced piece is live');
 
 const slugs = SHOWCASE.map((piece) => piece.slug);
 let imageBad = 0;
