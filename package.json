@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "FineFurniture \u2014 a curated furniture gallery in Debre Markos, Ethiopia. Cloudflare Workers + D1, no prices, no cart, no admin.",
+  "description": "FineFurniture \u2014 a curated furniture gallery in Debre Markos, Ethiopia. Cloudflare Workers + D1, prices in birr, no cart, no admin.",
   "scripts": {
     "dev": "wrangler dev --config wrangler.local.jsonc --port 8787 --local",
     "build": "node tools/build.mjs",

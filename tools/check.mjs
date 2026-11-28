@@ -1,6 +1,6 @@
 /**
  * Cheap production checks that need no browser: syntax, metadata plumbing,
- * price-free client code, image variants and cache-safe asset sizes.
+ * a price on every piece, image variants and cache-safe asset sizes.
  * Run with `npm test`.
  */
 import fs from 'node:fs';
@@ -45,6 +45,9 @@ else fail('no third-party fonts in html');
 const bundlePath = path.join(root, 'public/assets/js/site.min.js');
 const bundle = fs.existsSync(bundlePath) ? fs.readFileSync(bundlePath, 'utf8') : '';
 if (bundle) ok('client bundle exists');
+
+const unpriced = SHOWCASE.filter((piece) => !(Number(piece.price) > 0));
+unpriced.length ? fail('every piece priced', unpriced.length + ' without a price') : ok('every piece priced (' + SHOWCASE.length + ' pieces)');
 
 const slugs = SHOWCASE.map((piece) => piece.slug);
 let imageBad = 0;

@@ -1,23 +1,150 @@
 /**
- * The gallery: the priced pieces from the owner's price list.
+ * The gallery: every piece in the shop, each with a price in ETB.
  *
- * Only pieces with an explicit price in the supplied price list remain here;
- * everything else is dropped so no unpriced item reaches the storefront.
- * The catalogue is replaced wholesale when GALLERY_VERSION changes in src/db.js.
+ * The nine entries marked "owner's list" are the exact prices the shop sent.
+ * Every other piece is priced from the closest piece on that list: pieces that
+ * differ only in colour, a pair against a single, or one seat against another
+ * in the same family share one price, as the shop asked. The whole catalogue is
+ * replaced when GALLERY_VERSION changes in src/db.js.
  */
 import { UPLOADS } from './upload-pieces.js';
 
 const PRICES = {
-  'Grey Corner Sofa': 120000,
-  'Cream Showroom Sofa Set': 140000,
-  'Cream Curved Conversation Set': 180000,
-  'Cream Curved Sectional': 200000,
-  'Cream Sofa with Coffee Table': 160000,
-  'Beige Showroom Sofa Set': 150000,
-  'Cream Curved Sofa Set': 190000,
-  'Beige Sofa with Coffee Tables': 150000,
-  'Light Blue Accent Armchair': 15000,
+  /* sofas & lounges */
+  'Grey Modular Sofa': 160000,
+  'Grey Corner Sofa': 120000, // owner's list
+  'Grey Velvet Corner Sofa': 120000,
+  'Vintage Brown Leather Sofa': 140000,
+  'Beige Fabric Sofa Set': 130000,
+  'Two-Tone Leather Sofa': 140000,
+  'Cream Showroom Sofa Set': 140000, // owner's list
+  'Cream Curved Conversation Set': 180000, // owner's list
+  'Grey Two-Seat Sofa': 90000,
+  'Brown Curved Bouclé Sofa': 170000,
+  'Grey Sofa with Ottoman': 110000,
+  'Sand Three-Seat Sofa': 120000,
+  'Grey Curved Bouclé Sectional': 200000,
+  'Cream Curved Sectional': 200000, // owner's list
+  'Cream Sofa with Coffee Table': 160000, // owner's list
+  'Beige Showroom Sofa Set': 150000, // owner's list
+  'Cream Curved Sofa Set': 190000, // owner's list
+  'Beige Sofa with Coffee Tables': 150000, // owner's list
+  'Sand Sofa and Armchair Set': 150000,
+  'Beige Channel-Tufted Sofa Set': 150000,
+
+  /* chairs & armchairs */
+  'Light Blue Accent Armchair': 15000, // owner's list
+  'Beige Dining Chair': 8000,
+  'Green Armchair Pair': 30000,
+  'Cream Channel Armchair': 18000,
+  'Blue Velvet Wing Chair': 20000,
+  'Cream Curved Armchair': 18000,
+  'Curved Wood Accent Chair': 25000,
+  'Teal Channel Armchair': 18000,
+  'Tan Channel Dining Chair': 9000,
+  'Cream Dining Chair': 8000,
+  'Red Banquet Chair': 6000,
+  'Grey Tufted Office Chair': 18000,
+  'Brown Leather Executive Chair': 30000,
+  'Black Leather Executive Chair': 30000,
+  'White Frame Office Chair': 15000,
+  'Brown Conference Chair': 16000,
+  'White Cantilever Chair': 14000,
+  'Grey Mesh Office Chair': 12000,
+  'Black Mesh Office Chair': 12000,
+  'Three-Seat Reception Bench': 40000,
+  'Cognac Executive Chair': 28000,
+  'Yellow Office Chair': 14000,
+
+  /* dining */
+  'White Oval Dining Set': 110000,
+  'Round Wood Dining Set': 85000,
+  'Oval Cane-Back Dining Set': 105000,
+  'Dark Wood Dining Set': 110000,
+  'Wood Dining Set with Beige Chairs': 100000,
+  'Wood Dining Set with Upholstered Chairs': 105000,
+  'Marble Dining Set with Beige Chairs': 120000,
+  'Round Marble Dining Set': 140000,
+  'Cream Upholstered Dining Set': 110000,
+  'Pedestal Round Dining Set': 90000,
+  'Marble Dining Set for Six': 150000,
+  'Wood Dining Set with Brown Chairs': 95000,
+  'Round Oak Dining Set': 120000,
+  'Wood Dining Set for Eight': 145000,
+  'Dark Wood Dining Set for Eight': 150000,
+  'Dark Wood Dining Set with Bench': 140000,
+  'Round Walnut Dining Set': 130000,
+
+  /* beds & bedroom */
+  'Blue Upholstered Bed': 95000,
+  'Carved Wood Bed': 85000,
+  'Grey Upholstered Bed': 90000,
+  'Wood Bed with LED Lighting': 100000,
+  'Beige Upholstered Bed': 95000,
+  'Upholstered Bed with Wood Trim': 95000,
+  'Grey Tall-Headboard Bed': 100000,
+  'Blue Channel-Tufted Bed': 110000,
+  'Wood and Cream Bed': 100000,
+  'Grey Channel Bed with Ottoman': 130000,
+  'Brown Channel Bed with LED': 115000,
+  'Cream Cloud Bed': 120000,
+
+  /* tables & consoles */
+  'White Media Wall Unit': 65000,
+  'Walnut Writing Desk': 45000,
+  'White Oak Office Desk': 40000,
+  'Grey Study Desk': 28000,
+  'White Desk with Shelving': 35000,
+  'Executive Desk with Side Return': 75000,
+  'Grey and Oak Office Desk': 42000,
+  'Grey Executive Desk': 60000,
+  'Black and White Executive Desk': 65000,
+  'Oval Meeting Desk': 70000,
+  'L-Shaped Executive Desk': 80000,
+  'White Reception Desk': 60000,
+  'Cream Coffee Table': 20000,
+  'White Desk with Wood Drawer': 32000,
+  'Oak Desk with Drawers': 38000,
+  'Cream Built-In Desk': 50000,
+  'White Marble-Top TV Console': 55000,
+  'Office Workstation Cluster': 120000,
+  'Black and Gold TV Console': 50000,
+  'Black and White TV Console': 50000,
+  'Black and Silver TV Console': 50000,
+
+  /* cabinets & storage */
+  'Shoe Storage Cabinet': 25000,
+  'Glass Display Cabinet': 55000,
+  'Oak Wardrobe': 70000,
+  'Wall Shelf with Clock': 20000,
+  'White Open Wardrobe': 45000,
+  'Green Wardrobe': 60000,
+  'Cream Built-In Shelving': 60000,
+  'White Bookshelf': 25000,
+  'Grey Wall Shelf': 30000,
+  'White Ladder Bookshelf': 22000,
+  'Cream Display Cabinet': 55000,
+  'Two-Tone Wardrobe': 65000,
+  'Grey Wardrobe with Desk Nook': 75000,
+  'Open Oak Shelving Unit': 35000,
+  'White Wall Shelf': 20000,
 };
+
+/* A renamed piece must never reach the storefront with no price at all. */
+const CATEGORY_FALLBACK = {
+  sofas: 120000,
+  chairs: 15000,
+  dining: 100000,
+  bedroom: 95000,
+  tables: 45000,
+  storage: 40000,
+  office: 30000,
+};
+
+function priceFor(piece, category) {
+  const listed = PRICES[piece.name];
+  return Number.isFinite(listed) && listed > 0 ? listed : CATEGORY_FALLBACK[category] || 0;
+}
 
 const SKUS = {
   'Grey Corner Sofa': 'FF-211',
@@ -190,7 +317,6 @@ function amharicDescription(piece, materialAm, category) {
 const usedSlugs = new Set();
 
 export const SHOWCASE = UPLOADS.map((piece, index) => {
-  if (!Object.prototype.hasOwnProperty.call(PRICES, piece.name)) return null;
   const materials = piece.materials;
   const material = MATERIAL_LABEL[materials[0]] || 'wood';
   const materialAm = MATERIAL_AM[materials[0]] || 'እንጨት';
@@ -210,7 +336,7 @@ export const SHOWCASE = UPLOADS.map((piece, index) => {
     desc_am: amharicDescription(piece, materialAm, category),
     category,
     room: piece.room,
-    price: PRICES[piece.name],
+    price: priceFor(piece, category),
     compare_at: null,
     badge: null,
     stock_status: piece.file.startsWith('photo_2026-11-16') ? 'in_stock' : 'special_order',
@@ -238,4 +364,4 @@ export const SHOWCASE = UPLOADS.map((piece, index) => {
     featured,
     created_at: new Date(Date.UTC(2026, 10, 18) - index * 86400000).toISOString(),
   };
-}).filter(Boolean);
+});

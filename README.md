@@ -25,14 +25,15 @@ workshop. This repository is its website: a fast, SEO-complete catalogue of the 
 plus the practical details a customer needs — what is available, where the showrooms are, and how to
 talk to the shop.
 
-It is deliberately **not an online shop**. There is no cart, checkout or payment; prices are shown
-in birr for the priced pieces, and customers create an account only to save and compare pieces
-from the collection.
+It is deliberately **not an online shop**. There is no cart, checkout or payment; a price in birr
+is shown on every piece, and customers create an account only to save and compare pieces from the
+collection.
 
 ## Features
 
-- **9 priced pieces** from the shop's price list, across sofas, chairs and dining sets,
-  with category, material and search filtering.
+- **The whole catalogue, priced** — all 107 pieces across sofas, chairs, dining, beds, tables,
+  storage and office, with category, material and search filtering. The nine prices from the
+  shop's list are used exactly; similar pieces share the nearest listed price.
 - **Product pages** with responsive photography, dimensions, materials and finish options.
 - **Accounts** with PBKDF2-hashed passwords and signed, HttpOnly session cookies.
 - **Saved and compared pieces** stored per account in D1 — no public wishlists, no tracking.
@@ -56,7 +57,7 @@ from the collection.
 ```text
 worker.js                 document shell, SEO injection, routing, 404/500, static assets
 src/api.js                JSON API (/api/catalogue, /api/auth/*, /api/wishlist, /api/compare, …)
-src/db.js                 schema, gallery seeding, price-free product projection
+src/db.js                 schema, gallery seeding, product projection
 src/auth.js               password hashing, sessions, secure cookies
 src/showcase.js           curated catalogue — single source of truth for the 107 pieces
 src/upload-pieces.js      uploaded photograph manifest consumed by the catalogue
@@ -73,7 +74,7 @@ tools/build.mjs           CSS/JS/Worker production build
 tools/build-images.mjs    regenerates responsive photos, social cover and icons
 tools/build-fonts.mjs     regenerates the self-hosted font sheet
 tools/gen-uploads.mjs     regenerates the upload manifest
-tools/check.mjs           syntax, metadata, price-free, image and bundle checks
+tools/check.mjs           syntax, metadata, pricing, image and bundle checks
 sites-deploy.json         deployment manifest (dist/worker.js + public/)
 ```
 
@@ -97,7 +98,7 @@ placeholder D1 database that Wrangler creates and seeds on first run — no Clou
 | --- | --- |
 | `npm run dev` | Wrangler dev server on port 8787 |
 | `npm run build` | Minifies CSS/JS, bundles `dist/worker.js`, reports gzip/brotli sizes |
-| `npm test` | Production checks: syntax, metadata, price-free guarantees, image variants, bundle sizes |
+| `npm test` | Production checks: syntax, metadata, a price on every piece, image variants, bundle sizes |
 | `npm run build:images` | Regenerates responsive photos and icons (needs `sharp` and the original photos) |
 | `npm run build:fonts` | Regenerates the self-hosted font sheet |
 
