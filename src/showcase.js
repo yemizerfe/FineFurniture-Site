@@ -26,6 +26,36 @@ const PRICES = {
 
   /* dining */
   'White Oval Dining Set': 160000,
+  'Round Marble Dining Set': 120000,
+  'Wood Dining Set for Eight': 150000,
+
+  /* bedroom */
+  'Blue Upholstered Bed': 120000,
+  'Carved Wood Bed': 130000,
+  'Wood Bed with LED Lighting': 130000,
+  'Beige Upholstered Bed': 110000,
+  'Grey Tall-Headboard Bed': 110000,
+  'Blue Channel-Tufted Bed': 110000,
+  'Wood and Cream Bed': 130000,
+  'Brown Channel Bed with LED': 120000,
+  'Cream Cloud Bed': 120000,
+
+  /* living room tables & media */
+  'White Media Wall Unit': 150000,
+
+  /* office */
+  'White Oak Office Desk': 250000,
+  'White Desk with Shelving': 100000,
+  'Grey and Oak Office Desk': 130000,
+  'Black and White Executive Desk': 300000,
+  'White Reception Desk': 300000,
+  'Oak Desk with Drawers': 45000,
+  'White Cantilever Chair': 20000,
+  'Office Workstation Cluster': 600000,
+  'Grey Mesh Office Chair': 27000,
+  'Three-Seat Reception Bench': 40000,
+  'Black Mesh Office Chair': 22000,
+  'Cognac Executive Chair': 50000,
 };
 
 /* The shop's own price for a piece, or 0 when the shop has not given one. */
@@ -47,6 +77,36 @@ const SKUS = {
   'Tan Channel Dining Chair': 'FF-267',
   'Red Banquet Chair': 'FF-287',
   'White Oval Dining Set': 'FF-203',
+  'Round Marble Dining Set': 'FF-305',
+  'Wood Dining Set for Eight': 'FF-306',
+  'Blue Upholstered Bed': 'FF-307',
+  'Carved Wood Bed': 'FF-308',
+  'Wood Bed with LED Lighting': 'FF-309',
+  'Beige Upholstered Bed': 'FF-310',
+  'Grey Tall-Headboard Bed': 'FF-311',
+  'Blue Channel-Tufted Bed': 'FF-312',
+  'Wood and Cream Bed': 'FF-313',
+  'Brown Channel Bed with LED': 'FF-314',
+  'Cream Cloud Bed': 'FF-315',
+  'White Media Wall Unit': 'FF-316',
+  'Black and Silver TV Console': 'FF-317',
+  'Shoe Storage Cabinet': 'FF-318',
+  'Glass Display Cabinet': 'FF-319',
+  'Oak Wardrobe': 'FF-320',
+  'Grey Wall Shelf': 'FF-321',
+  'White Ladder Bookshelf': 'FF-322',
+  'White Oak Office Desk': 'FF-323',
+  'White Desk with Shelving': 'FF-324',
+  'Grey and Oak Office Desk': 'FF-325',
+  'Black and White Executive Desk': 'FF-326',
+  'White Reception Desk': 'FF-327',
+  'Oak Desk with Drawers': 'FF-328',
+  'White Cantilever Chair': 'FF-329',
+  'Office Workstation Cluster': 'FF-330',
+  'Grey Mesh Office Chair': 'FF-331',
+  'Three-Seat Reception Bench': 'FF-332',
+  'Black Mesh Office Chair': 'FF-333',
+  'Cognac Executive Chair': 'FF-334',
 };
 
 const MATERIAL_LABEL = {
