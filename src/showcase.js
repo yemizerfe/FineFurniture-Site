@@ -21,6 +21,11 @@ const PRICES = {
 
   /* chairs & armchairs */
   'Light Blue Accent Armchair': 15000,
+  'Tan Channel Dining Chair': 20000,
+  'Red Banquet Chair': 12000,
+
+  /* dining */
+  'White Oval Dining Set': 160000,
 };
 
 /* The shop's own price for a piece, or 0 when the shop has not given one. */
@@ -39,6 +44,9 @@ const SKUS = {
   'Cream Curved Sofa Set': 'FF-298',
   'Beige Sofa with Coffee Tables': 'FF-304',
   'Light Blue Accent Armchair': 'FF-202',
+  'Tan Channel Dining Chair': 'FF-267',
+  'Red Banquet Chair': 'FF-287',
+  'White Oval Dining Set': 'FF-203',
 };
 
 const MATERIAL_LABEL = {
