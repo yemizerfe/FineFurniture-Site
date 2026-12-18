@@ -44,7 +44,6 @@ const CATEGORY_NAMES = {
   tables: { en: 'Tables & consoles', am: 'ጠረጴዛዎች' },
   dining: { en: 'Dining', am: 'የመመገቢያ ዕቃ' },
   bedroom: { en: 'Beds & bedroom', am: 'አልጋና መኝታ' },
-  storage: { en: 'Cabinets & storage', am: 'ቁምሳጥንና ማማከማቻ' },
   office: { en: 'Office', am: 'የቢሮ ዕቃ' },
 };
 
@@ -114,7 +113,7 @@ const PRIVATE_META = {
   '/reset': { title: 'Choose a new password | Fine Furniture', description: 'Choose a new password for your Fine Furniture account.' },
   '/account': { title: 'Your dashboard | Fine Furniture', description: 'Your saved pieces, comparisons and recently viewed furniture.' },
   '/compare': { title: 'Compare pieces | Fine Furniture', description: 'Compare furniture from the Fine Furniture gallery side by side.' },
-  '/search': { title: 'Search the gallery | Fine Furniture', description: 'Search sofas, chairs, tables, beds and storage in the Fine Furniture gallery, Debre Markos.' },
+  '/search': { title: 'Search the gallery | Fine Furniture', description: 'Search sofas, chairs, tables, beds and office furniture in the Fine Furniture gallery, Debre Markos.' },
 };
 
 let migrated = false;

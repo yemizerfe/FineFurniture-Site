@@ -355,9 +355,7 @@
       dimsRow(tx('Collection', 'ስብስብ'), FF.categoryName(p.category, FF.getLang())) +
       '</table></div></div>' +
       U.accItem(tx('Construction & finish', 'አሠራርና ጨርቃጨርቅ'), '<table class="dim-table">' + detailRows(p).map(function (r) { return dimsRow(r[0], r[1]); }).join('') + '</table>') +
-      U.accItem(tx('What the trade checks', 'የንግዱ ማረጋገጫዎች'), '<ul class="fact-list">' + tradeNotes(p).map(function (n) { return '<li>' + esc(FF.getLang() === 'am' ? n[1] : n[0]) + '</li>'; }).join('') + '</ul>' +
-        '<p class="fact-source">' + tx('General trade guidance, not a certificate for this individual piece. Sources:', 'አጠቃላይ የዕቃ ንግድ መመሪያ ነው፣ ለዚህ የተለየ ዕቃ የምስክር ወረቀት አይደለም። ምንጮች፡') +
-        ' <a href="https://www.bifma.org/page/5-1-overview" target="_blank" rel="noopener">BIFMA X5.1</a>, <a href="https://iba.online/en/knowledge/space-planning/regulations/product-standards" target="_blank" rel="noopener">EN 1335</a>, <a href="https://www.dinmedia.de/en/standard/din-en-16955/271018041" target="_blank" rel="noopener">EN 16955</a>, <a href="https://store.uni.com/en/uni-en-12529-2001" target="_blank" rel="noopener">EN 12529</a>, <a href="https://www.leatherworkinggroup.com/fileadmin/uploads/lwg/Knowledge/LWG_List_of_Definitions_v1.1.pdf" target="_blank" rel="noopener">Leather Working Group</a>, <a href="https://www.naturalstoneinstitute.org/" target="_blank" rel="noopener">Natural Stone Institute</a>.</p>', true) +
+      U.accItem(tx('What the trade checks', 'የንግዱ ማረጋገጫዎች'), '<ul class="fact-list">' + tradeNotes(p).map(function (n) { return '<li>' + esc(FF.getLang() === 'am' ? n[1] : n[0]) + '</li>'; }).join('') + '</ul>', true) +
       (L(p.care) ? U.accItem(tx('Care', 'እንክብካቤ'), '<p>' + esc(L(p.care)) + '</p>' +
         '<a class="link-arrow" href="/care">' + tx('The full care guide', 'ሙሉ የእንክብካቤ መመሪያ') + icon('arrow') + '</a>') : '') +
       U.accItem(tx('Seeing it in person', 'በአካል ማየት'), '<p>' + tx(

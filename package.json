@@ -9,7 +9,7 @@
     "build": "node tools/build.mjs",
     "build:images": "node tools/build-images.mjs",
     "build:fonts": "node tools/build-fonts.mjs",
-    "test": "node tools/check.mjs"
+    "test": "node tools/check.mjs && node --test tests/*.test.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

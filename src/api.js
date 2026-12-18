@@ -8,22 +8,7 @@
 import * as auth from './auth.js';
 import * as db from './db.js';
 import * as mail from './mail.js';
-import { normaliseProduct } from './products.js';
-import {
-  ApiError,
-  CATEGORY_IDS,
-  ORDER_STATUSES,
-  PAYMENT_STATUSES,
-  STATUSES,
-  TRANSPORT,
-  integer,
-  longText,
-  oneOf,
-  readJson,
-  text,
-} from './validate.js';
-
-const payments = ['cash', 'telebirr', 'cbe', 'bank', 'installment'];
+import { ApiError, readJson, text } from './validate.js';
 
 function json(data, init = {}) {
   const headers = new Headers(init.headers);
@@ -52,16 +37,6 @@ function requireSameOrigin(request) {
   if (site && site !== 'same-origin' && site !== 'none') {
     throw new ApiError(403, 'Cross-origin request refused');
   }
-}
-
-async function requireAdmin(env, session) {
-  if (!session) throw new ApiError(401, 'Sign in required');
-  await db.touchAdminUser(env.DB, session.id);
-  return session;
-}
-
-function sessionPayload(session) {
-  return session ? { username: session.username, name: session.name || session.username, role: session.role } : null;
 }
 
 /** The signed-in person on the storefront: a customer, or the shop owner. */
@@ -102,17 +77,38 @@ function cookieResponse(data, status, cookies) {
   return new Response(JSON.stringify(data), { status, headers });
 }
 
-function productFilters(body) {
+/** Creates a customer session row and returns the raw token for the cookie. */
+async function startUserSession(env, request, userId) {
+  const token = auth.randomToken();
+  await db.createUserSession(env.DB, {
+    tokenHash: await auth.sha256(token),
+    userId,
+    ip: clientIp(request),
+    userAgent: request.headers.get('user-agent') || '',
+  });
+  return token;
+}
+
+/** The shopper's saved and recently viewed pieces, as the auth endpoints return them. */
+async function shopperState(env, userId) {
+  const [wishlist, recent] = await Promise.all([
+    db.listWishlistSlugs(env.DB, userId),
+    db.listRecentSlugs(env.DB, userId),
+  ]);
+  return { wishlist, recent };
+}
+
+function shopperPayload(user, { wishlist, recent }) {
   return {
-    q: text(body.q || '', { field: 'q', max: 80 }),
-    status: oneOf(body.status, STATUSES, { field: 'status' }),
-    category: oneOf(body.category, CATEGORY_IDS, { field: 'category' }),
-    sort: oneOf(body.sort, ['newest', 'oldest', 'updated-desc', 'name-asc', 'price-asc', 'price-desc', 'stock-asc'], {
-      field: 'sort',
-      fallback: 'newest',
-    }),
-    page: integer(body.page ?? 1, { field: 'page', min: 1, max: 10000 }) || 1,
-    limit: integer(body.limit ?? 20, { field: 'limit', min: 1, max: 50 }) || 20,
+    ok: true,
+    signedIn: true,
+    role: 'customer',
+    id: user.id,
+    username: user.username,
+    email: user.email || '',
+    name: user.name || user.username,
+    wishlist,
+    recent,
   };
 }
 
@@ -200,13 +196,7 @@ export async function handleApi(request, env, { session, user }) {
     }
     const { hash, salt, iterations } = await auth.hashPassword(String(body.password));
     const id = await db.createUser(env.DB, { email, username: email, name, hash, salt, iterations });
-    const token = auth.randomToken();
-    await db.createUserSession(env.DB, {
-      tokenHash: await auth.sha256(token),
-      userId: id,
-      ip,
-      userAgent: request.headers.get('user-agent') || '',
-    });
+    const token = await startUserSession(env, request, id);
     const who = { signedIn: true, role: 'customer', id, username: email, email, name };
     return cookieResponse({ ok: true, ...who, wishlist: [], recent: [] }, 201, [auth.userCookie(request, token)]);
   }
@@ -235,33 +225,11 @@ export async function handleApi(request, env, { session, user }) {
     if (!shopper || !ok) {
       throw new ApiError(401, 'Wrong email or password', { password: 'Check the email address and password' });
     }
-    const token = auth.randomToken();
-    await db.createUserSession(env.DB, {
-      tokenHash: await auth.sha256(token),
-      userId: shopper.id,
-      ip,
-      userAgent: request.headers.get('user-agent') || '',
-    });
+    const token = await startUserSession(env, request, shopper.id);
     await db.touchUser(env.DB, shopper.id);
-    const [wishlist, recent] = await Promise.all([
-      db.listWishlistSlugs(env.DB, shopper.id),
-      db.listRecentSlugs(env.DB, shopper.id),
+    return cookieResponse(shopperPayload(shopper, await shopperState(env, shopper.id)), 200, [
+      auth.userCookie(request, token),
     ]);
-    return cookieResponse(
-      {
-        ok: true,
-        signedIn: true,
-        role: 'customer',
-        id: shopper.id,
-        username: shopper.username,
-        email: shopper.email || '',
-        name: shopper.name || shopper.username,
-        wishlist,
-        recent,
-      },
-      200,
-      [auth.userCookie(request, token)]
-    );
   }
 
   /* ------------------------------------------------------------ google  */
@@ -353,13 +321,7 @@ export async function handleApi(request, env, { session, user }) {
     }
     if (!user) return redirectWith(request, '/login?auth=google-failed', [clear]);
 
-    const token = auth.randomToken();
-    await db.createUserSession(env.DB, {
-      tokenHash: await auth.sha256(token),
-      userId: user.id,
-      ip: clientIp(request),
-      userAgent: request.headers.get('user-agent') || '',
-    });
+    const token = await startUserSession(env, request, user.id);
     await db.touchUser(env.DB, user.id);
     return redirectWith(request, nextPath || '/account', [clear, auth.userCookie(request, token)]);
   }
@@ -427,32 +389,10 @@ export async function handleApi(request, env, { session, user }) {
     await db.clearUserSessions(env.DB, row.user_id);
     const user = await db.findUserById(env.DB, row.user_id);
     if (!user) throw new ApiError(422, 'That account is no longer available.');
-    const sessionToken = auth.randomToken();
-    await db.createUserSession(env.DB, {
-      tokenHash: await auth.sha256(sessionToken),
-      userId: user.id,
-      ip,
-      userAgent: request.headers.get('user-agent') || '',
-    });
-    const [wishlist, recent] = await Promise.all([
-      db.listWishlistSlugs(env.DB, user.id),
-      db.listRecentSlugs(env.DB, user.id),
+    const sessionToken = await startUserSession(env, request, user.id);
+    return cookieResponse(shopperPayload(user, await shopperState(env, user.id)), 200, [
+      auth.userCookie(request, sessionToken),
     ]);
-    return cookieResponse(
-      {
-        ok: true,
-        signedIn: true,
-        role: 'customer',
-        id: user.id,
-        username: user.username,
-        email: user.email || '',
-        name: user.name || user.username,
-        wishlist,
-        recent,
-      },
-      200,
-      [auth.userCookie(request, sessionToken)]
-    );
   }
 
   if (path === '/api/auth/logout' && method === 'POST') {

@@ -14,7 +14,7 @@ export class ApiError extends Error {
   }
 }
 
-export const CATEGORY_IDS = ['sofas', 'chairs', 'tables', 'dining', 'bedroom', 'storage', 'office'];
+export const CATEGORY_IDS = ['sofas', 'chairs', 'tables', 'dining', 'bedroom', 'office'];
 export const MATERIAL_IDS = ['solid-wood', 'linen', 'velvet', 'boucle', 'leather', 'rattan', 'oak'];
 export const ROOM_IDS = ['living', 'bedroom', 'dining', 'office'];
 export const STATUSES = ['draft', 'published', 'archived'];
@@ -88,7 +88,7 @@ export function slugify(value, field = 'slug') {
   return base;
 }
 
-const MEDIA_PATH = /^\/media\/[a-z0-9-]{8,80}\.(jpg|jpeg|png|webp|avif)$/i;
+const MEDIA_PATH = /^\/media\/(?:products\/)?[a-z0-9-]{8,80}\.(jpg|jpeg|png|webp|avif)$/i;
 
 /** An uploaded photo on this site (`/media/…`) or a full https:// address. */
 export function imageSource(value, field) {

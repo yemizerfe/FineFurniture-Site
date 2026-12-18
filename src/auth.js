@@ -15,7 +15,6 @@ const SESSION_DAYS = 7;
 const COOKIE = 'ff_admin';
 const USER_COOKIE = 'ff_user';
 const USER_SESSION_DAYS = 30;
-const USERNAME_RE = /^[a-z0-9][a-z0-9._-]{2,31}$/;
 
 const enc = new TextEncoder();
 
@@ -68,23 +67,6 @@ export async function verifyPassword(password, row) {
   return safeEqual(hash, row.password_hash);
 }
 
-export function normaliseUsername(value) {
-  return String(value || '').trim().toLowerCase();
-}
-
-export function validUsername(value) {
-  return USERNAME_RE.test(normaliseUsername(value));
-}
-
-/** "Weak" here means: too short to survive a guessing attack on a public shop. */
-export function passwordProblem(password) {
-  const value = String(password || '');
-  if (value.length < 8) return 'Use at least 8 characters';
-  if (value.length > 200) return 'Use at most 200 characters';
-  if (/^(.)\1+$/.test(value)) return 'Use something less repetitive';
-  return '';
-}
-
 export function parseCookies(request) {
   const header = request.headers.get('cookie') || '';
   const out = {};
@@ -98,18 +80,32 @@ export function parseCookies(request) {
   return out;
 }
 
-export function sessionCookie(request, token, maxAge = SESSION_DAYS * 86400) {
+/** "Weak" here means: too short to survive a guessing attack on a public shop. */
+export function passwordProblem(password) {
+  const value = String(password || '');
+  if (value.length < 8) return 'Use at least 8 characters';
+  if (value.length > 200) return 'Use at most 200 characters';
+  if (/^(.)\1+$/.test(value)) return 'Use something less repetitive';
+  return '';
+}
+
+/** One cookie format for every session cookie on the site. An empty value
+ * clears the cookie. `Secure` is added only when the request came over HTTPS,
+ * so local development on http://localhost still works. */
+function buildCookie(request, name, value, { maxAge, sameSite }) {
   const secure = new URL(request.url).protocol === 'https:' ? '; Secure' : '';
-  if (!token) return `${COOKIE}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0${secure}`;
-  return `${COOKIE}=${token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${secure}`;
+  const base = `${name}=${value || ''}; Path=/; HttpOnly; SameSite=${sameSite}`;
+  return value ? `${base}; Max-Age=${maxAge}${secure}` : `${base}; Max-Age=0${secure}`;
+}
+
+export function sessionCookie(request, token, maxAge = SESSION_DAYS * 86400) {
+  return buildCookie(request, COOKIE, token, { maxAge, sameSite: 'Strict' });
 }
 
 /** The customer cookie. Kept separate from the owner cookie so an owner and a
  * shopper can be signed in at the same time on the same browser. */
 export function userCookie(request, token, maxAge = USER_SESSION_DAYS * 86400) {
-  const secure = new URL(request.url).protocol === 'https:' ? '; Secure' : '';
-  if (!token) return `${USER_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`;
-  return `${USER_COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure}`;
+  return buildCookie(request, USER_COOKIE, token, { maxAge, sameSite: 'Lax' });
 }
 
 export async function readUserSession(request, db) {
@@ -174,9 +170,7 @@ export function validEmail(value) {
 export const OAUTH_COOKIE = 'ff_oauth';
 
 export function oauthCookie(request, value, maxAge = 600) {
-  const secure = new URL(request.url).protocol === 'https:' ? '; Secure' : '';
-  if (!value) return `${OAUTH_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`;
-  return `${OAUTH_COOKIE}=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure}`;
+  return buildCookie(request, OAUTH_COOKIE, value, { maxAge, sameSite: 'Lax' });
 }
 
 /** Only same-site paths, so a reset or sign-in link can never be an open redirect. */
@@ -188,6 +182,3 @@ export function safeNext(value) {
 }
 
 export const RESET_TTL_MS = 60 * 60 * 1000;
-
-export const SESSION_TTL_DAYS = SESSION_DAYS;
-export const SESSION_COOKIE = COOKIE;

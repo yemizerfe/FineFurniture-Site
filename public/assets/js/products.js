@@ -12,7 +12,6 @@ const CATEGORIES = [
   { id: 'tables', name: { en: 'Tables & consoles', am: 'ጠረጴዛዎች' } },
   { id: 'dining', name: { en: 'Dining', am: 'የመመገቢያ ዕቃ' } },
   { id: 'bedroom', name: { en: 'Beds & bedroom', am: 'አልጋና መኝታ' } },
-  { id: 'storage', name: { en: 'Cabinets & storage', am: 'ቁምሳጥንና ማከማቻ' } },
   { id: 'office', name: { en: 'Office', am: 'የቢሮ ዕቃ' } },
 ];
 
