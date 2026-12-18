@@ -11,3 +11,6 @@ tools/catalogue/print-jpgs/
 /price-request-catalogue.docx
 /price-request-catalogue.pdf
 /catalogue-workspace/
+
+# Local scratch clones used for reviewing other repos
+.work/
