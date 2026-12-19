@@ -158,8 +158,9 @@ repository; `wrangler.local.jsonc` is development-only and its database ID is a 
 
 ## Configuration
 
-Optional features stay hidden until these secrets are set in the hosting dashboard. See
-[`.env.example`](.env.example) for a copyable list of the names.
+Optional features stay hidden until these secrets are set in the hosting dashboard
+(Cloudflare Workers → Settings → Variables and Secrets). There is no committed env
+template; set only the keys you need:
 
 | Secret | Enables |
 | --- | --- |
