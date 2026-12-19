@@ -5,12 +5,12 @@
 **A curated furniture gallery and showroom website for Fine Furniture, Debre Markos, Ethiopia.**
 
 [![CI](https://github.com/yemizerfe/FineFurniture-Site/actions/workflows/ci.yml/badge.svg)](https://github.com/yemizerfe/FineFurniture-Site/actions/workflows/ci.yml)
-[![Live site](https://img.shields.io/badge/Live%20site-online-%232f6f4e?style=flat-square&logo=cloudflare&logoColor=white)](https://site-17535a427e0a4894b2f0a2a9146961e1.freebuff.page/)
+[![Live site](https://img.shields.io/badge/Live%20site-online-%232f6f4e?style=flat-square&logo=cloudflare&logoColor=white)](https://www.finefurniture.net.et/)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
 [![Database](https://img.shields.io/badge/Database-D1-003682?style=flat-square&logo=sqlite&logoColor=white)](https://developers.cloudflare.com/d1/)
 [![No runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-none-2f6f4e?style=flat-square)](#tech-stack)
 
-**[Open the live site →](https://site-17535a427e0a4894b2f0a2a9146961e1.freebuff.page/)**
+**[Open the live site →](https://www.finefurniture.net.et/)**
 
 <img src="public/assets/img/og-cover.jpg" alt="Fine Furniture showroom" width="820" />
 
