@@ -5,12 +5,12 @@
 **A curated furniture gallery and showroom website for Fine Furniture, Debre Markos, Ethiopia.**
 
 [![CI](https://github.com/yemizerfe/FineFurniture-Site/actions/workflows/ci.yml/badge.svg)](https://github.com/yemizerfe/FineFurniture-Site/actions/workflows/ci.yml)
-[![Live site](https://img.shields.io/badge/Live%20site-online-%232f6f4e?style=flat-square&logo=cloudflare&logoColor=white)](https://site-17535a427e0a4894b2f0a2a9146961e1.freebuff.page/)
+[![Live site](https://img.shields.io/badge/Live%20site-online-%232f6f4e?style=flat-square&logo=cloudflare&logoColor=white)](https://www.finefurniture.net.et/)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
 [![Database](https://img.shields.io/badge/Database-D1-003682?style=flat-square&logo=sqlite&logoColor=white)](https://developers.cloudflare.com/d1/)
 [![No runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-none-2f6f4e?style=flat-square)](#tech-stack)
 
-**[Open the live site →](https://site-17535a427e0a4894b2f0a2a9146961e1.freebuff.page/)**
+**[Open the live site →](https://www.finefurniture.net.et/)**
 
 <img src="public/assets/img/og-cover.jpg" alt="Fine Furniture showroom" width="820" />
 
@@ -39,7 +39,7 @@ collection.
 - **Saved and compared pieces** stored per account in D1 — no public wishlists, no tracking.
 - **Server-rendered SEO** for every route: unique titles, canonicals, Open Graph/Twitter cards and
   JSON-LD (`Product`, `BreadcrumbList`, `FurnitureStore`, `WebSite`), plus `sitemap.xml` and `robots.txt`.
-- **Bilingual copy** (English and Amharic) with self-hosted WOFF2 subsets.
+- **English copy** with self-hosted WOFF2 subsets.
 - **No third-party runtime** — no image CDN, font CDN, analytics or trackers.
 
 ## Tech stack
@@ -166,26 +166,26 @@ template; set only the keys you need:
 | --- | --- |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in |
 | `RESEND_API_KEY`, `MAIL_FROM` | Password-reset email |
-| `SITE_ORIGIN` | Canonicals, `sitemap.xml` and `robots.txt` use this address instead of the request host — set it to `https://finefurniture.com.et` once that domain serves the site |
+| `SITE_ORIGIN` | Canonicals, `sitemap.xml` and `robots.txt` use this address instead of the request host — set it to `https://www.finefurniture.net.et` once that domain serves the site |
 | `GOOGLE_SITE_VERIFICATION` | Adds Google's `<meta name="google-site-verification">` tag to every page for Search Console |
 
 ## Custom domain and Google
 
 `SITE_ORIGIN` is unset by default, so every URL follows whatever host serves the request: connect
-`finefurniture.com.et` in the hosting dashboard, then set `SITE_ORIGIN=https://finefurniture.com.et`
+`www.finefurniture.net.et` in the hosting dashboard, then set `SITE_ORIGIN=https://www.finefurniture.net.et`
 and every canonical, sitemap entry and `robots.txt` line points at the new domain. Do not set it
 before the domain answers, or the canonical URLs will point at a host that does not resolve.
 
 To get the site into Google:
 
 1. Open [Google Search Console](https://search.google.com/search-console) and add a **Domain**
-   property for `finefurniture.com.et` (verify by DNS TXT record), or a **URL-prefix** property for
-   `https://finefurniture.com.et/`.
+   property for `www.finefurniture.net.et` (verify by DNS TXT record), or a **URL-prefix** property for
+   `https://www.finefurniture.net.et/`.
 2. For a URL-prefix property, verify ownership with the HTML meta tag — paste the token into
    `GOOGLE_SITE_VERIFICATION` — then deploy.
-3. Submit `https://finefurniture.com.et/sitemap.xml` under **Sitemaps**. The route lists the static
+3. Submit `https://www.finefurniture.net.et/sitemap.xml` under **Sitemaps**. The route lists the static
    pages, the category pages and every published product, and it rebuilds from D1 on each request.
-4. Run **URL Inspection** on `https://finefurniture.com.et/` and ask Google to index it.
+4. Run **URL Inspection** on `https://www.finefurniture.net.et/` and ask Google to index it.
 
 ## Quality notes
 
